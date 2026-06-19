@@ -15,6 +15,7 @@
       <a href="#abstract">Abstract</a>
       <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
+      <a href="#loss-design">Loss Design</a>
       <a href="#pointclouds">Point Clouds</a>
       <a href="#results">Results</a>
       <a href="#bibtex">BibTeX</a>
@@ -126,6 +127,20 @@
           </article>
         </div>
       </div>
+    </section>
+
+    <section id="loss-design" class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Supplement Figure 1</p>
+        <h2>Axis-wise max loss focuses supervision on the worst pose axis.</h2>
+        <p>
+          The supplementary comparison shows that uniform mean aggregation can hide large errors on one axis, while axis-wise max loss keeps optimization focused on the weakest pose component.
+        </p>
+      </div>
+      <figure class="figure-panel wide-figure">
+        <img src="static/images/casamaestro-supp-loss-cropped.png" alt="Supplementary Figure 1 comparing uniform mean pose loss with axis-wise max pose loss">
+        <figcaption>Comparison of loss type from the supplementary material.</figcaption>
+      </figure>
     </section>
 
     <section id="pointclouds" class="section point-section">

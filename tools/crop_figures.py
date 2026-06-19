@@ -12,6 +12,7 @@ FIGURES = [
     "casamaestro-teaser.png",
     "casamaestro-intro.png",
     "casamaestro-method.png",
+    "casamaestro-supp-loss.png",
     "casamaestro-qualitative-syn.png",
     "casamaestro-qualitative-real.png",
 ]

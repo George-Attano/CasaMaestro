@@ -328,12 +328,14 @@ h3 {
   margin-bottom: 1rem;
 }
 
-.qualitative-grid .figure-panel {
+.qualitative-grid .figure-panel,
+.wide-figure {
   overflow-x: auto;
   padding: 0.5rem;
 }
 
-.qualitative-grid img {
+.qualitative-grid img,
+.wide-figure img {
   width: max(100%, 980px);
   max-width: none;
 }
@@ -549,7 +551,8 @@ pre {
     justify-content: flex-start;
   }
 
-  .qualitative-grid img {
+  .qualitative-grid img,
+  .wide-figure img {
     width: max(100%, 780px);
   }
 }
