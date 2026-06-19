@@ -10,7 +10,23 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="CasaMaestro home">CasaMaestro</a>
+    <div class="site-titlebar">
+      <a class="home-button" href="https://george-attano.github.io/" aria-label="Yuzhou Ji homepage">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 11.5 12 4l9 7.5"></path>
+          <path d="M5.5 10.5V20h13v-9.5"></path>
+          <path d="M9.5 20v-6h5v6"></path>
+        </svg>
+      </a>
+      <div class="brand-menu">
+        <button class="brand" type="button" aria-haspopup="true" aria-expanded="false">CasaMaestro</button>
+        <div class="brand-dropdown" aria-label="Other research projects">
+          <a href="https://george-attano.github.io/S2D/">S2D</a>
+          <a href="https://george-attano.github.io/LidarPainter/">LidarPainter</a>
+          <a href="https://george-attano.github.io/FastLGS/">FastLGS</a>
+        </div>
+      </div>
+    </div>
     <nav aria-label="Page sections">
       <a href="#abstract">Abstract</a>
       <a href="#motivation">Motivation</a>
@@ -32,9 +48,9 @@
         </p>
 
         <div class="authors" aria-label="Authors">
-          <span>Yuzhou Ji<sup>*</sup></span>
+          <span><a href="https://george-attano.github.io/">Yuzhou Ji</a><sup>*</sup></span>
           <span>Xiaotian Yang<sup>*</sup></span>
-          <span>Zhipeng Zhang<sup>&dagger;</sup></span>
+          <span><a href="https://zhipengzhang.cn/">Zhipeng Zhang</a><sup>&dagger;</sup></span>
         </div>
         <p class="affiliation">School of Artificial Intelligence, Shanghai Jiao Tong University</p>
         <p class="notes"><sup>*</sup>Equal contribution. <sup>&dagger;</sup>Corresponding author.</p>
@@ -234,8 +250,11 @@
 
     <section id="bibtex" class="section narrow">
       <p class="section-kicker">Citation</p>
-      <h2>BibTeX</h2>
-      <pre><code>@inproceedings{ji2026casamaestro,
+      <div class="citation-heading">
+        <h2>BibTeX</h2>
+        <button id="copy-bibtex" class="copy-button" type="button" aria-label="Copy BibTeX citation">Copy</button>
+      </div>
+      <pre><code id="bibtex-code">@inproceedings{ji2026casamaestro,
   title     = {CasaMaestro: Multi-View Panoramas for House-Scale 3D Reconstruction},
   author    = {Ji, Yuzhou and Yang, Xiaotian and Zhang, Zhipeng},
   booktitle = {European Conference on Computer Vision},
@@ -244,10 +263,7 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Website inspired by the common academic project-page format and built for CasaMaestro.</p>
-  </footer>
-
   <script src="static/js/pointcloud-viewer.js"></script>
+  <script src="static/js/site.js"></script>
 </body>
 </html>
