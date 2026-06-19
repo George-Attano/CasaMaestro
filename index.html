@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CasaMaestro is a feedforward model for metric house-scale 3D reconstruction from sparse multi-view indoor panoramas.">
+  <meta name="keywords" content="CasaMaestro, multi-view panoramas, point cloud reconstruction, metric reconstruction, camera pose estimation">
+  <title>CasaMaestro: Multi-View Panoramas for House-Scale 3D Reconstruction</title>
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="CasaMaestro home">CasaMaestro</a>
+    <nav aria-label="Page sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#method">Method</a>
+      <a href="#pointclouds">Point Clouds</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">ECCV 2026</p>
+        <h1>CasaMaestro: Multi-View Panoramas for House-Scale 3D Reconstruction</h1>
+        <p class="subtitle">
+          Sparse indoor panoramas in, metric depth, camera poses, and full-house point clouds out.
+        </p>
+
+        <div class="authors" aria-label="Authors">
+          <span>Yuzhou Ji<sup>*</sup></span>
+          <span>Xiaotian Yang<sup>*</sup></span>
+          <span>Zhipeng Zhang<sup>&dagger;</sup></span>
+        </div>
+        <p class="affiliation">School of Artificial Intelligence, Shanghai Jiao Tong University</p>
+        <p class="notes"><sup>*</sup>Equal contribution. <sup>&dagger;</sup>Corresponding author.</p>
+
+        <div class="action-row">
+          <a class="button primary" href="paper.pdf">Paper PDF</a>
+          <a class="button" href="#pointclouds">Explore Point Clouds</a>
+          <span class="button muted" aria-disabled="true">Code Coming Soon</span>
+        </div>
+      </div>
+
+      <figure class="hero-visual" aria-label="CasaMaestro teaser figure">
+        <img src="static/images/casamaestro-teaser-cropped.png" alt="CasaMaestro teaser comparing dense pinhole capture with sparse panoramic reconstruction">
+      </figure>
+    </section>
+
+    <section class="metric-strip" aria-label="Key highlights">
+      <div>
+        <strong>20-50</strong>
+        <span>sparse panoramas</span>
+      </div>
+      <div>
+        <strong>0.56s</strong>
+        <span>demonstrated reconstruction speed</span>
+      </div>
+      <div>
+        <strong>0.927</strong>
+        <span>AUC@30 on Realsee-Syn</span>
+      </div>
+      <div>
+        <strong>0.078</strong>
+        <span>overall Realsee AbsRel</span>
+      </div>
+    </section>
+
+    <section id="abstract" class="section narrow">
+      <p class="section-kicker">Abstract</p>
+      <h2>Fast metric reconstruction for real homes.</h2>
+      <p>
+        The rise of home-deployed embodied AI systems creates a growing need for fast, metric 3D reconstruction of residential spaces. Pinhole-camera pipelines struggle with large indoor residences because narrow fields of view require dense capture and long alignment chains. CasaMaestro addresses this by taking only twenty to fifty sparse multi-view indoor panoramas and directly predicting metric depth with camera poses, enabling immediate point-cloud reconstruction of an entire house with full coverage.
+      </p>
+      <p>
+        CasaMaestro combines a multi-view DINO backbone, a panoramic camera pose decoder, and ERP data augmentation. Experiments show robust high-quality results on both real-world and synthetic scenes, making sparse panoramic capture a practical foundation for house-scale indoor assets and closed-loop simulation.
+      </p>
+    </section>
+
+    <section id="motivation" class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Motivation</p>
+        <h2>Panoramas reduce capture density without sacrificing coverage.</h2>
+        <p>
+          Pinhole models either lose context under sparse capture or accumulate drift across dense sequences. CasaMaestro uses sparse panoramic viewpoints to keep the full house visible while avoiding long incremental alignment chains.
+        </p>
+      </div>
+      <figure class="figure-panel">
+        <img src="static/images/casamaestro-intro-cropped.png" alt="Comparison of pinhole sparse capture, dense scanning, and CasaMaestro panoramic reconstruction performance">
+      </figure>
+    </section>
+
+    <section id="method" class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Method</p>
+        <h2>A compact feedforward pipeline.</h2>
+      </div>
+
+      <div class="method-layout">
+        <figure class="figure-panel method-figure">
+          <img src="static/images/casamaestro-method-cropped.png" alt="CasaMaestro pipeline with ERP augmentation, multi-view DINO, DPT depth head, and pose head">
+        </figure>
+        <div class="method-cards">
+          <article>
+            <span>01</span>
+            <h3>Multi-view panorama tokens</h3>
+            <p>Each panorama is treated as a view and encoded by a DINOv2-based backbone with local and cross-view attention.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Panoramic pose decoding</h3>
+            <p>A lightweight cross-view pose head aligns condensed view features to predict translation and quaternion rotation.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Metric depth back-projection</h3>
+            <p>DPT-style depth prediction and camera extrinsics are fused into metrically consistent house-scale point clouds.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>ERP augmentation</h3>
+            <p>Equirectangular remapping generates additional pose-view pairs while preserving scene geometry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pointclouds" class="section point-section">
+      <div class="section-heading">
+        <p class="section-kicker">Interactive Point Clouds</p>
+        <h2>Rotate through sampled CasaMaestro reconstructions.</h2>
+        <p>
+          The viewer loads lightweight RGB samples derived from the provided PLY scenes. Drag to orbit, scroll to zoom, and switch between houses below.
+        </p>
+      </div>
+
+      <div class="viewer-shell">
+        <div class="viewer-toolbar">
+          <div>
+            <p class="viewer-label">Scene</p>
+            <select id="cloud-select" aria-label="Choose point cloud scene"></select>
+          </div>
+          <label class="slider-field">
+            <span>Point size</span>
+            <input id="point-size" type="range" min="1" max="6" step="0.25" value="2.25">
+          </label>
+          <label class="toggle-field">
+            <input id="auto-rotate" type="checkbox" checked>
+            <span>Auto rotate</span>
+          </label>
+          <button id="reset-view" type="button">Reset View</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="pointcloud-canvas" aria-label="Interactive point cloud visualization"></canvas>
+          <div id="viewer-status" class="viewer-status">Loading point cloud...</div>
+        </div>
+
+        <div class="cloud-meta" aria-live="polite">
+          <div>
+            <strong id="meta-points">-</strong>
+            <span>sampled points</span>
+          </div>
+          <div>
+            <strong id="meta-source">-</strong>
+            <span>source vertices</span>
+          </div>
+          <div>
+            <strong id="meta-size">-</strong>
+            <span>scene extent</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Results</p>
+        <h2>Stable pose and depth across house-scale scenes.</h2>
+      </div>
+
+      <div class="qualitative-grid">
+        <figure class="figure-panel">
+          <img src="static/images/casamaestro-qualitative-syn-cropped.png" alt="Qualitative reconstruction comparison on Realsee-Syn">
+          <figcaption>Realsee-Syn qualitative comparison</figcaption>
+        </figure>
+        <figure class="figure-panel">
+          <img src="static/images/casamaestro-qualitative-real-cropped.png" alt="Qualitative reconstruction comparison on Realsee-Real">
+          <figcaption>Realsee-Real qualitative comparison</figcaption>
+        </figure>
+      </div>
+
+      <div class="result-grid">
+        <article>
+          <h3>Pose on Realsee-Real</h3>
+          <p class="big-number">0.903</p>
+          <p>AUC@30, with 2.608 rotation mean and 2.132 translation mean.</p>
+        </article>
+        <article>
+          <h3>Pose on Realsee-Syn</h3>
+          <p class="big-number">0.927</p>
+          <p>AUC@30, outperforming prior methods under sparse panoramic capture.</p>
+        </article>
+        <article>
+          <h3>Depth on Realsee</h3>
+          <p class="big-number">0.078</p>
+          <p>Overall AbsRel with 0.205 RMSE and 0.972 delta1.</p>
+        </article>
+        <article>
+          <h3>Zero-shot depth</h3>
+          <p class="big-number">21.98%</p>
+          <p>Average AbsRel decrease compared with the best previous results.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section narrow">
+      <p class="section-kicker">Citation</p>
+      <h2>BibTeX</h2>
+      <pre><code>@inproceedings{ji2026casamaestro,
+  title     = {CasaMaestro: Multi-View Panoramas for House-Scale 3D Reconstruction},
+  author    = {Ji, Yuzhou and Yang, Xiaotian and Zhang, Zhipeng},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2026}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Website inspired by the common academic project-page format and built for CasaMaestro.</p>
+  </footer>
+
+  <script src="static/js/pointcloud-viewer.js"></script>
+</body>
+</html>
