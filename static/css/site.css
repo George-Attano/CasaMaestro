@@ -311,6 +311,22 @@ button:hover,
   object-fit: contain;
 }
 
+.hero-caption {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.9rem 1rem 1rem;
+  color: #26322f;
+  text-align: center;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  font-weight: 750;
+}
+
+.hero-caption em {
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -365,6 +381,11 @@ button:hover,
   margin-bottom: 0;
 }
 
+.abstract-visuals {
+  display: grid;
+  gap: 1rem;
+}
+
 .abstract-teaser {
   align-self: start;
 }
@@ -372,6 +393,21 @@ button:hover,
 .abstract-teaser img {
   width: 100%;
   object-fit: contain;
+}
+
+.abstract-visuals .metric-strip {
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  margin: 0;
+  box-shadow: none;
+}
+
+.abstract-visuals .metric-strip div {
+  padding: clamp(0.85rem, 2vw, 1.15rem);
+}
+
+.abstract-visuals .metric-strip strong {
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
 }
 
 h2 {
@@ -673,6 +709,7 @@ pre {
   .result-grid,
   .method-cards,
   .abstract-layout,
+  .abstract-visuals .metric-strip,
   .cloud-meta,
   .viewer-toolbar {
     grid-template-columns: 1fr;

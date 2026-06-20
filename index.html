@@ -61,26 +61,11 @@
 
       <figure class="hero-visual" aria-label="CasaMaestro navigation demo">
         <img src="static/images/full-demo-03521.gif" alt="Looping navigation demo for reconstructed synthetic scene 03521">
+        <figcaption class="hero-caption">
+          <span>Instant simulation construction from only panoramas for embodied systems.</span>
+          <em>*Point cloud is downsampled here for visibility.</em>
+        </figcaption>
       </figure>
-    </section>
-
-    <section class="metric-strip" aria-label="Key highlights">
-      <div>
-        <strong>20-50</strong>
-        <span>sparse panoramas</span>
-      </div>
-      <div>
-        <strong>0.56s</strong>
-        <span>demonstrated reconstruction speed</span>
-      </div>
-      <div>
-        <strong>0.927</strong>
-        <span>AUC@30 on Realsee-Syn</span>
-      </div>
-      <div>
-        <strong>0.078</strong>
-        <span>overall Realsee AbsRel</span>
-      </div>
     </section>
 
     <section id="abstract" class="section abstract-section">
@@ -95,9 +80,29 @@
             CasaMaestro combines a multi-view DINO backbone, a panoramic camera pose decoder, and ERP data augmentation. Experiments show robust high-quality results on both real-world and synthetic scenes, making sparse panoramic capture a practical foundation for house-scale indoor assets and closed-loop simulation.
           </p>
         </div>
-        <figure class="figure-panel abstract-teaser" aria-label="CasaMaestro teaser figure">
-          <img src="static/images/casamaestro-teaser-cropped.png" alt="CasaMaestro teaser comparing dense pinhole capture with sparse panoramic reconstruction">
-        </figure>
+        <div class="abstract-visuals">
+          <figure class="figure-panel abstract-teaser" aria-label="CasaMaestro teaser figure">
+            <img src="static/images/casamaestro-teaser-cropped.png" alt="CasaMaestro teaser comparing dense pinhole capture with sparse panoramic reconstruction">
+          </figure>
+          <div class="metric-strip" aria-label="Key highlights">
+            <div>
+              <strong>20-50</strong>
+              <span>sparse panoramas</span>
+            </div>
+            <div>
+              <strong>0.56s</strong>
+              <span>demonstrated reconstruction speed</span>
+            </div>
+            <div>
+              <strong>0.927</strong>
+              <span>AUC@30 on Realsee-Syn</span>
+            </div>
+            <div>
+              <strong>0.078</strong>
+              <span>overall Realsee AbsRel</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
