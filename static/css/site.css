@@ -307,6 +307,7 @@ button:hover,
 
 .hero-visual img {
   width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 
@@ -348,13 +349,29 @@ button:hover,
   scroll-margin-top: 5rem;
 }
 
-.section.narrow {
-  width: min(860px, calc(100% - 2rem));
-}
-
 .section-heading {
   max-width: 760px;
   margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.abstract-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(360px, 1.14fr);
+  gap: clamp(1.4rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.abstract-copy {
+  margin-bottom: 0;
+}
+
+.abstract-teaser {
+  align-self: start;
+}
+
+.abstract-teaser img {
+  width: 100%;
+  object-fit: contain;
 }
 
 h2 {
@@ -517,6 +534,10 @@ select {
   color: #f7fbf8;
 }
 
+.viewer-toolbar input[type="range"] {
+  min-width: 0;
+}
+
 .canvas-wrap {
   position: relative;
   height: min(70vh, 720px);
@@ -633,12 +654,17 @@ pre {
 
   .metric-strip,
   .result-grid,
-  .method-cards {
+  .method-cards,
+  .abstract-layout {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .viewer-toolbar {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .viewer-toolbar button {
+    width: 100%;
   }
 }
 
@@ -646,6 +672,7 @@ pre {
   .metric-strip,
   .result-grid,
   .method-cards,
+  .abstract-layout,
   .cloud-meta,
   .viewer-toolbar {
     grid-template-columns: 1fr;
@@ -654,6 +681,11 @@ pre {
   .canvas-wrap {
     height: 70vh;
     min-height: 380px;
+  }
+
+  .slider-field,
+  .toggle-field {
+    align-items: stretch;
   }
 
   .action-row .button {

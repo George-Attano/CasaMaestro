@@ -19,31 +19,44 @@
     return;
   }
 
+  const instancing = gl.getExtension("ANGLE_instanced_arrays");
+  if (!instancing) {
+    status.textContent = "This browser does not support instanced WebGL mesh rendering.";
+    return;
+  }
+
   const vertexSource = `
-    attribute vec3 aPosition;
+    attribute vec2 aCorner;
+    attribute vec3 aCenter;
     attribute vec4 aColor;
+    attribute float aRadius;
     uniform mat4 uProjection;
     uniform mat4 uView;
     uniform vec3 uCenter;
+    uniform vec3 uCameraRight;
+    uniform vec3 uCameraUp;
     uniform float uScale;
-    uniform float uPointSize;
+    uniform float uSurfelScale;
     varying vec4 vColor;
+    varying vec2 vCorner;
 
     void main() {
-      vec3 p = (aPosition - uCenter) * uScale;
+      vec3 p = (aCenter - uCenter) * uScale;
+      p += (uCameraRight * aCorner.x + uCameraUp * aCorner.y) * aRadius * uScale * uSurfelScale;
       gl_Position = uProjection * uView * vec4(p, 1.0);
-      gl_PointSize = uPointSize;
       vColor = aColor;
+      vCorner = aCorner;
     }
   `;
 
   const fragmentSource = `
     precision mediump float;
     varying vec4 vColor;
+    varying vec2 vCorner;
 
     void main() {
-      vec2 uv = gl_PointCoord - vec2(0.5);
-      if (dot(uv, uv) > 0.25) {
+      float d = dot(vCorner, vCorner);
+      if (d > 1.0) {
         discard;
       }
       gl_FragColor = vec4(vColor.rgb, 1.0);
@@ -52,20 +65,25 @@
 
   const program = createProgram(gl, vertexSource, fragmentSource);
   const locations = {
-    position: gl.getAttribLocation(program, "aPosition"),
+    corner: gl.getAttribLocation(program, "aCorner"),
+    center: gl.getAttribLocation(program, "aCenter"),
     color: gl.getAttribLocation(program, "aColor"),
+    radius: gl.getAttribLocation(program, "aRadius"),
     projection: gl.getUniformLocation(program, "uProjection"),
     view: gl.getUniformLocation(program, "uView"),
-    center: gl.getUniformLocation(program, "uCenter"),
+    modelCenter: gl.getUniformLocation(program, "uCenter"),
+    cameraRight: gl.getUniformLocation(program, "uCameraRight"),
+    cameraUp: gl.getUniformLocation(program, "uCameraUp"),
     scale: gl.getUniformLocation(program, "uScale"),
-    pointSize: gl.getUniformLocation(program, "uPointSize"),
+    surfelScale: gl.getUniformLocation(program, "uSurfelScale"),
   };
 
   const state = {
     clouds: [],
     currentCloud: null,
-    buffer: gl.createBuffer(),
-    pointCount: 0,
+    surfelBuffer: gl.createBuffer(),
+    cornerBuffer: gl.createBuffer(),
+    surfelCount: 0,
     yaw: -0.72,
     pitch: 0.82,
     distance: 3.1,
@@ -75,11 +93,19 @@
     dpr: 1,
   };
 
+  const corners = new Float32Array([
+    -1, -1,
+    1, -1,
+    -1, 1,
+    1, 1,
+  ]);
+
   gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, state.cornerBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.disable(gl.BLEND);
   gl.clearColor(0.055, 0.082, 0.075, 1);
 
   init();
@@ -109,7 +135,7 @@
     for (const cloud of clouds) {
       const option = document.createElement("option");
       option.value = cloud.id;
-      option.textContent = `${cloud.name} (${formatCount(cloud.points)} pts)`;
+      option.textContent = `${cloud.name} (${formatCount(cloud.surfels)} surfels)`;
       select.appendChild(option);
     }
   }
@@ -174,12 +200,12 @@
       }
       const buffer = await response.arrayBuffer();
       const count = new DataView(buffer).getUint32(0, true);
-      gl.bindBuffer(gl.ARRAY_BUFFER, state.buffer);
+      gl.bindBuffer(gl.ARRAY_BUFFER, state.surfelBuffer);
       gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buffer, 4), gl.STATIC_DRAW);
-      state.pointCount = count;
+      state.surfelCount = count;
       updateMeta(cloud);
       resetView(false);
-      status.textContent = `${cloud.name}: drag to orbit, scroll to zoom.`;
+      status.textContent = `${cloud.name}: downsampled surfel mesh loaded. Drag to orbit, scroll to zoom.`;
     } catch (error) {
       status.textContent = `Could not load ${cloud.name}.`;
       console.error(error);
@@ -188,7 +214,7 @@
 
   function updateMeta(cloud) {
     const extent = cloud.bounds.extent;
-    metaPoints.textContent = formatCount(cloud.points);
+    metaPoints.textContent = formatCount(cloud.surfels);
     metaSource.textContent = formatCount(cloud.sourcePoints);
     metaSize.textContent = `${extent[0].toFixed(1)} x ${extent[1].toFixed(1)} x ${extent[2].toFixed(1)} m`;
   }
@@ -211,10 +237,11 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-    if (state.currentCloud && state.pointCount > 0) {
+    if (state.currentCloud && state.surfelCount > 0) {
       const aspect = canvas.width / Math.max(1, canvas.height);
       const projection = perspective(Math.PI / 4.3, aspect, 0.01, 100);
       const eye = orbitEye(state.yaw, state.pitch, state.distance);
+      const cameraAxes = cameraBasis(eye);
       const view = lookAt(eye, [0, 0, 0], [0, 1, 0]);
       const extent = state.currentCloud.bounds.extent;
       const maxExtent = Math.max(extent[0], extent[1], extent[2], 1);
@@ -223,16 +250,29 @@
       gl.useProgram(program);
       gl.uniformMatrix4fv(locations.projection, false, projection);
       gl.uniformMatrix4fv(locations.view, false, view);
-      gl.uniform3fv(locations.center, state.currentCloud.bounds.center);
+      gl.uniform3fv(locations.modelCenter, state.currentCloud.bounds.center);
+      gl.uniform3fv(locations.cameraRight, cameraAxes.right);
+      gl.uniform3fv(locations.cameraUp, cameraAxes.up);
       gl.uniform1f(locations.scale, scale);
-      gl.uniform1f(locations.pointSize, Number(pointSizeInput.value) * state.dpr);
+      gl.uniform1f(locations.surfelScale, Number(pointSizeInput.value));
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, state.buffer);
-      gl.enableVertexAttribArray(locations.position);
-      gl.vertexAttribPointer(locations.position, 3, gl.FLOAT, false, 16, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, state.cornerBuffer);
+      gl.enableVertexAttribArray(locations.corner);
+      gl.vertexAttribPointer(locations.corner, 2, gl.FLOAT, false, 0, 0);
+      instancing.vertexAttribDivisorANGLE(locations.corner, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, state.surfelBuffer);
+      gl.enableVertexAttribArray(locations.center);
+      gl.vertexAttribPointer(locations.center, 3, gl.FLOAT, false, 20, 0);
+      instancing.vertexAttribDivisorANGLE(locations.center, 1);
       gl.enableVertexAttribArray(locations.color);
-      gl.vertexAttribPointer(locations.color, 4, gl.UNSIGNED_BYTE, true, 16, 12);
-      gl.drawArrays(gl.POINTS, 0, state.pointCount);
+      gl.vertexAttribPointer(locations.color, 4, gl.UNSIGNED_BYTE, true, 20, 12);
+      instancing.vertexAttribDivisorANGLE(locations.color, 1);
+      gl.enableVertexAttribArray(locations.radius);
+      gl.vertexAttribPointer(locations.radius, 1, gl.FLOAT, false, 20, 16);
+      instancing.vertexAttribDivisorANGLE(locations.radius, 1);
+
+      instancing.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP, 0, 4, state.surfelCount);
     }
 
     requestAnimationFrame(draw);
@@ -303,6 +343,13 @@
       distance * Math.sin(pitch),
       distance * Math.cos(yaw) * cp,
     ];
+  }
+
+  function cameraBasis(eye) {
+    const z = normalize(subtract(eye, [0, 0, 0]));
+    const right = normalize(cross([0, 1, 0], z));
+    const up = cross(z, right);
+    return { right, up };
   }
 
   function subtract(a, b) {

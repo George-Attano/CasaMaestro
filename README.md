@@ -17,18 +17,19 @@ Open `http://localhost:8001`.
 - `index.html` - main project page
 - `paper.pdf` - paper PDF linked from the hero section
 - `static/css/site.css` - page styling
-- `static/js/pointcloud-viewer.js` - WebGL point-cloud viewer
-- `static/data/` - lightweight sampled point-cloud binaries and metadata
+- `static/js/pointcloud-viewer.js` - WebGL surfel mesh viewer
+- `static/data/` - compact surfel mesh binaries and metadata
 - `static/images/` - rendered and cropped paper figures
-- `tools/sample_pointclouds.py` - regenerates sampled point-cloud assets from the local PLY files
+- `tools/build_surfel_meshes.py` - regenerates surfel mesh assets from the local downsampled PLY files
+- `tools/sample_pointclouds.py` - legacy sampled point-cloud asset generator
 - `tools/crop_figures.py` - trims white margins from rendered paper figures
 
-## Point-Cloud Assets
+## Surfel Mesh Assets
 
-The original PLY files are large, so the page uses sampled binary assets for fast loading on GitHub Pages. To regenerate them after changing the source point clouds:
+The source PLY files are already downsampled reconstruction point clouds. The page converts them into compact surfel mesh binaries for smoother browser playback. To regenerate them after changing the source point clouds:
 
 ```bash
-python3 tools/sample_pointclouds.py
+python3 tools/build_surfel_meshes.py
 ```
 
 ## Figure Assets

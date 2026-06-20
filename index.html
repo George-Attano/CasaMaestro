@@ -32,7 +32,7 @@
       <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
       <a href="#loss-design">Loss Design</a>
-      <a href="#pointclouds">Point Clouds</a>
+      <a href="#pointclouds">Meshes</a>
       <a href="#results">Results</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
@@ -54,13 +54,13 @@
 
         <div class="action-row">
           <a class="button primary" href="paper.pdf">Paper PDF</a>
-          <a class="button" href="#pointclouds">Explore Point Clouds</a>
+          <a class="button" href="#pointclouds">Explore Meshes</a>
           <span class="button muted" aria-disabled="true">Code Coming Soon</span>
         </div>
       </div>
 
-      <figure class="hero-visual" aria-label="CasaMaestro teaser figure">
-        <img src="static/images/casamaestro-teaser-cropped.png" alt="CasaMaestro teaser comparing dense pinhole capture with sparse panoramic reconstruction">
+      <figure class="hero-visual" aria-label="CasaMaestro navigation demo">
+        <img src="static/images/full-demo-03521.gif" alt="Looping navigation demo for reconstructed synthetic scene 03521">
       </figure>
     </section>
 
@@ -83,15 +83,22 @@
       </div>
     </section>
 
-    <section id="abstract" class="section narrow">
-      <p class="section-kicker">Abstract</p>
-      <h2>Fast metric reconstruction for real homes.</h2>
-      <p>
-        The rise of home-deployed embodied AI systems creates a growing need for fast, metric 3D reconstruction of residential spaces. Pinhole-camera pipelines struggle with large indoor residences because narrow fields of view require dense capture and long alignment chains. CasaMaestro addresses this by taking only twenty to fifty sparse multi-view indoor panoramas and directly predicting metric depth with camera poses, enabling immediate point-cloud reconstruction of an entire house with full coverage.
-      </p>
-      <p>
-        CasaMaestro combines a multi-view DINO backbone, a panoramic camera pose decoder, and ERP data augmentation. Experiments show robust high-quality results on both real-world and synthetic scenes, making sparse panoramic capture a practical foundation for house-scale indoor assets and closed-loop simulation.
-      </p>
+    <section id="abstract" class="section abstract-section">
+      <div class="abstract-layout">
+        <div class="section-heading abstract-copy">
+          <p class="section-kicker">Abstract</p>
+          <h2>Fast metric reconstruction for real homes.</h2>
+          <p>
+            The rise of home-deployed embodied AI systems creates a growing need for fast, metric 3D reconstruction of residential spaces. Pinhole-camera pipelines struggle with large indoor residences because narrow fields of view require dense capture and long alignment chains. CasaMaestro addresses this by taking only twenty to fifty sparse multi-view indoor panoramas and directly predicting metric depth with camera poses, enabling immediate point-cloud reconstruction of an entire house with full coverage.
+          </p>
+          <p>
+            CasaMaestro combines a multi-view DINO backbone, a panoramic camera pose decoder, and ERP data augmentation. Experiments show robust high-quality results on both real-world and synthetic scenes, making sparse panoramic capture a practical foundation for house-scale indoor assets and closed-loop simulation.
+          </p>
+        </div>
+        <figure class="figure-panel abstract-teaser" aria-label="CasaMaestro teaser figure">
+          <img src="static/images/casamaestro-teaser-cropped.png" alt="CasaMaestro teaser comparing dense pinhole capture with sparse panoramic reconstruction">
+        </figure>
+      </div>
     </section>
 
     <section id="motivation" class="section">
@@ -158,10 +165,10 @@
 
     <section id="pointclouds" class="section point-section">
       <div class="section-heading">
-        <p class="section-kicker">Interactive Point Clouds</p>
+        <p class="section-kicker">Interactive Meshes</p>
         <h2>Check reconstructed house structure.</h2>
         <p>
-          Complete point clouds are extremely large, so this viewer shows only highly sparse downsampled points for validating the reconstructed room structure. Drag to orbit, scroll to zoom, and switch between houses below.
+          Downsampled reconstruction points are converted into compact surfel meshes for smoother browser playback. Drag to orbit, scroll to zoom, and switch between houses below.
         </p>
       </div>
 
@@ -169,11 +176,11 @@
         <div class="viewer-toolbar">
           <div>
             <p class="viewer-label">Scene</p>
-            <select id="cloud-select" aria-label="Choose point cloud scene"></select>
+            <select id="cloud-select" aria-label="Choose mesh scene"></select>
           </div>
           <label class="slider-field">
-            <span>Point size</span>
-            <input id="point-size" type="range" min="1" max="6" step="0.25" value="2.25">
+            <span>Surfel size</span>
+            <input id="point-size" type="range" min="0.55" max="2.2" step="0.05" value="1">
           </label>
           <label class="toggle-field">
             <input id="auto-rotate" type="checkbox" checked>
@@ -183,18 +190,18 @@
         </div>
 
         <div class="canvas-wrap">
-          <canvas id="pointcloud-canvas" aria-label="Interactive point cloud visualization"></canvas>
-          <div id="viewer-status" class="viewer-status">Loading point cloud...</div>
+          <canvas id="pointcloud-canvas" aria-label="Interactive surfel mesh visualization"></canvas>
+          <div id="viewer-status" class="viewer-status">Loading mesh...</div>
         </div>
 
         <div class="cloud-meta" aria-live="polite">
           <div>
             <strong id="meta-points">-</strong>
-            <span>sampled points</span>
+            <span>mesh surfels</span>
           </div>
           <div>
             <strong id="meta-source">-</strong>
-            <span>source vertices</span>
+            <span>source points</span>
           </div>
           <div>
             <strong id="meta-size">-</strong>
