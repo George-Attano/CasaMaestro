@@ -154,20 +154,6 @@
       </div>
     </section>
 
-    <section id="loss-design" class="section">
-      <div class="section-heading">
-        <p class="section-kicker">Supplement Figure 1</p>
-        <h2>Axis-wise max loss focuses supervision on the worst pose axis.</h2>
-        <p>
-          The supplementary comparison shows that uniform mean aggregation can hide large errors on one axis, while axis-wise max loss keeps optimization focused on the weakest pose component.
-        </p>
-      </div>
-      <figure class="figure-panel wide-figure">
-        <img src="static/images/casamaestro-supp-loss-cropped.png" alt="Supplementary Figure 1 comparing uniform mean pose loss with axis-wise max pose loss">
-        <figcaption>Comparison of loss type from the supplementary material.</figcaption>
-      </figure>
-    </section>
-
     <section id="pointclouds" class="section point-section">
       <div class="section-heading">
         <p class="section-kicker">Interactive Meshes</p>
@@ -255,6 +241,32 @@
           <p>Average AbsRel decrease compared with the best previous results.</p>
         </article>
       </div>
+    </section>
+
+    <section id="supplement-figures" class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Supplement Figure 1</p>
+        <h2>Axis-wise max loss focuses supervision on the worst pose axis.</h2>
+        <p>
+          The supplementary comparison shows that uniform mean aggregation can hide large errors on one axis, while axis-wise max loss keeps optimization focused on the weakest pose component.
+        </p>
+      </div>
+      <figure class="figure-panel wide-figure">
+        <img src="static/images/casamaestro-supp-loss-cropped.png" alt="Supplementary Figure 1 comparing uniform mean pose loss with axis-wise max pose loss">
+        <figcaption>Comparison of loss type from the supplementary material.</figcaption>
+      </figure>
+
+      <div class="section-heading" style="margin-top: 2rem;">
+        <p class="section-kicker">Supplement Figure 2</p>
+        <h2>Failure case on Zillow Indoor Dataset (ZInD).</h2>
+        <p>
+          The complete lack of connecting viewpoints between adjacent rooms can lead to poor predictions. This suggests the remaining failures may require substantially more data scale or stronger spatial layout awareness to resolve.
+        </p>
+      </div>
+      <figure class="figure-panel wide-figure">
+        <img src="static/images/topdown_pose_overlay.png" alt="Supplementary Figure 2 showing a failure case on Zillow Indoor Dataset with top-down pose overlay">
+        <figcaption>Failure case on Zillow Indoor Dataset (ZInD).</figcaption>
+      </figure>
     </section>
 
     <section id="bibtex" class="section narrow">
